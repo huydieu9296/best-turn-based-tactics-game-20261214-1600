@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Wardens — turn-based tactics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2433'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23f2c14e'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="lantern" aria-hidden="true">✦</span>
+    <div>
+      <h1>Lantern Wardens</h1>
+      <p>Turn-based tactics on a 12×9 grid. Terrain, cover, charges and one very angry golem.</p>
+    </div>
+  </div>
+  <div class="controls">
+    <label>Mission <select id="missionSelect"></select></label>
+    <label>Difficulty <select id="difficultySelect"></select></label>
+    <button id="soundBtn" type="button">Sound on</button>
+    <button id="helpBtn" type="button">How to play (H)</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-wrap">
+    <div class="mission-line">
+      <div>
+        <h2 id="missionTitle">Mission</h2>
+        <p id="missionBrief"></p>
+      </div>
+      <div class="score-box">
+        <strong id="score"></strong>
+        <span id="objective"></span>
+      </div>
+    </div>
+    <div class="queue-wrap">
+      <span class="queue-label">Turn order</span>
+      <div id="queue" class="queue"></div>
+    </div>
+    <canvas id="board" width="768" height="576" aria-label="Tactics grid"></canvas>
+    <p id="banner" class="banner"></p>
+    <div class="actions">
+      <button id="guardBtn" class="primary" type="button">Guard (G)</button>
+      <button id="waitBtn" type="button">Wait</button>
+      <button id="endTurn" class="primary" type="button">End turn (E)</button>
+      <button id="restart" type="button">Restart (R)</button>
+      <button id="nextMission" class="gold" type="button" hidden>Next mission →</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <h3>Unit</h3>
+      <div id="unitCard"></div>
+    </section>
+    <section class="panel">
+      <h3>Damage preview</h3>
+      <div id="forecast"></div>
+    </section>
+    <section class="panel legend">
+      <h3>Terrain</h3>
+      <ul>
+        <li><i class="sw pine"></i>Pinewood · move 2 · 25 cover</li>
+        <li><i class="sw hill"></i>High ground · move 2 · 10 cover · archer bonus</li>
+        <li><i class="sw ruin"></i>Ruin wall · blocked · 40 cover beside it</li>
+        <li><i class="sw river"></i>River · blocked · bridge crosses</li>
+        <li><i class="sw shrine"></i>Shrine · 15 cover</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h3>Battle log</h3>
+      <ol id="log" class="log"></ol>
+    </section>
+  </aside>
+</main>
+
+<section id="help" class="help" hidden>
+  <h2>How to play</h2>
+  <div class="help-grid">
+    <div>
+      <h3>Your turn</h3>
+      <p>Units act in speed order, shown in the turn-order ribbon. The glowing unit acts now.
+      Click a blue tile to move, then click a red-ringed foe to attack. Hovering a foe previews
+      exact damage and hit chance, cover included, before you commit.</p>
+      <p>Guard halves incoming damage. Wait or End turn passes to the next unit. Enemies move
+      and attack on their own turns. Faint red tiles are foe threat range next turn.
+      A melee defender who survives counterattacks at half damage, so soften targets
+      with arrows and fire before charging in.</p>
+    </div>
+    <div>
+      <h3>Classes combine</h3>
+      <ul>
+        <li><strong>Warden</strong> — allies beside Bram take 3 less damage.</li>
+        <li><strong>Archer</strong> — Sella hits harder from high ground, range 4.</li>
+        <li><strong>Ember Mage</strong> — Ilya splashes the target tile and its neighbours.</li>
+        <li><strong>Cleric</strong> — Noor mends an ally for 10, or smites at range 2.</li>
+        <li><strong>Lancer</strong> — Piotr gains +1 damage per tile charged, up to +5.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Keys</h3>
+      <p><kbd>E</kbd> end turn · <kbd>G</kbd> guard · <kbd>R</kbd> restart ·
+      <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> missions · <kbd>H</kbd> this help.</p>
+      <p>Three missions, three difficulties. Win by wiping out the ash pack.
+      Lose when every warden falls.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Lantern Wardens · original tactics game · mouse and keyboard · works offline from these files.</p>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
